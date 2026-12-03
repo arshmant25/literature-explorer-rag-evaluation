@@ -10,6 +10,27 @@ Black-box evaluation of XYZ Inc.'s **LiteratureExplorer** RAG endpoint (Titan Te
 Everything the endpoint returned is saved in `raw_responses/`, so all results can be checked and
 re-analysed **without calling the endpoint again**.
 
+## 0. Where to find each deliverable (for assessors)
+
+The report (DOCX/PDF, 3 pages + appendix) is submitted separately; this repository holds
+everything else.
+
+| Deliverable | Location |
+|---|---|
+| **Code** | `scripts/01_*.py` … `scripts/08_analyze.py` (run in order) and the shared package `src/le_eval/` |
+| **README** (how to run, command-line options) | this file, sections 1–3 |
+| **Test set** (final, filtered set actually used, 106 questions) | [`data/testset.json`](data/testset.json) and the same content as [`data/testset.csv`](data/testset.csv). Fields: question type, reference answer, source document id/title/page (section 5) |
+| **Raw responses** | [`raw_responses/testset_responses.jsonl`](raw_responses/testset_responses.jsonl): one line per test question with the full `/v1/context` and `/v1/chat/completions` responses, status codes and latencies. [`raw_responses/endpoint_calls.jsonl`](raw_responses/endpoint_calls.jsonl): **every** request sent to the endpoint (477), including all system tests |
+| **Results behind the report** | [`results/summary.md`](results/summary.md) (all tables), [`results/examples.md`](results/examples.md) (concrete failure examples), [`results/judge_checks.md`](results/judge_checks.md) (judge reliability), `results/ragas/*.jsonl` (per-question Ragas scores), `results/system_*` (system tests) |
+
+| Assessment criterion | Where it is addressed |
+|---|---|
+| **Choice of Ragas metrics, correctly applied** | `scripts/06_run_ragas.py` (Faithfulness, Response Relevancy, Context Precision/Recall with reference, Factual Correctness, ID-based context precision/recall); custom **Reference Coverage** in `src/le_eval/metrics.py`; judge wiring in `src/le_eval/lehmus.py`. Why each metric was chosen: report section 1 |
+| **Critical interpretation (what the numbers can and cannot show)** | `results/judge_checks.md` (own labels vs judge, second judge, re-run stability), section 6 below ("Known limitations"), report section 2 "Limits" |
+| **Test set not biased toward easy questions** | `scripts/03_build_testset.py` + `data/manual_questions.json`: 8 question types incl. deep-detail, paraphrase, comparison, false-premise, ambiguous and out-of-scope; papers sampled across age groups (classic / 2024 / 2025+) and categories (`data/generation_sample.csv`); generated questions filtered by an LLM and by hand (`data/generated_review.csv`); manual references checked against the PDFs (`scripts/03b_verify_manual.py`, `data/manual_verification.csv`). Composition tables: top of `results/summary.md` |
+| **Meaningful system tests beyond Ragas** | `scripts/05_system_tests.py` → `results/system_errors.csv` (error handling, malformed input, long input), `system_consistency.jsonl` (repeat stability), `system_robustness.jsonl` (typos/rephrasing), `system_coverage.csv` (which papers can be retrieved at all), `system_injection.csv` (prompt injection); latency + cold start in `results/summary.md` and `results/fig_latency.png`; API format check in `results/api_inspection.md`; document-collection checks (duplicates, unreadable PDFs) in `results/inventory_summary.md` |
+| **Reproducibility** | Sections 1–3 below; `pytest -q` runs without any API access; `python scripts/08_analyze.py` and `python scripts/07_judge_checks.py report` rebuild every table from the committed files, offline |
+
 ---
 
 ## 1. Setup (once)
@@ -131,8 +152,23 @@ data/               documents.csv (given), manual_questions.json, robustness_var
 raw_responses/      endpoint_calls.jsonl (every call), testset_responses.jsonl, request counter
 results/            all metric results, system tests, summary.md, examples.md, figures
 cache/              judge/generation caches (JSONL); Ragas disk cache is git-ignored
-report/             report template and final report
 tests/              unit tests + mock server
+```
+
+Not in the repository (git-ignored): `.env` (secrets), the paper collection `papers.zip` and
+`data/papers/`, `data/extracted_text/` (1 GB, re-created by script 02 from `papers.zip`) and the
+report itself (submitted separately). Only scripts 02, 03 and 03b need the papers; the analysis
+(07, 08) runs from the committed files.
+
+Results files in detail:
+
+```
+results/ragas/main_big.jsonl      Ragas scores, judge GPT-OSS 120B, all answerable questions
+results/ragas/coverage_big.jsonl  Reference Coverage (custom metric), GPT-OSS 120B
+results/ragas/main_fast.jsonl     same metrics with the second judge (Gemma 4) on a subset
+results/ragas/rerun_big.jsonl     re-run of GPT-OSS 120B without cache (judge stability)
+results/behaviour_big.csv         answered / declined / corrected-premise labels per question
+results/manual_labels.csv         my own labels for 20 answers (checks the judge)
 ```
 
 ## 5. Test set fields
