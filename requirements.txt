@@ -1,0 +1,19 @@
+# Tested with Python 3.13 (3.11+ required by pandas 3). Install: pip install -r requirements.txt
+# Ragas changes its API often: keep these pins so the code keeps working.
+ragas==0.4.3
+langchain==0.3.30
+langchain-core==0.3.86
+langchain-community==0.3.31
+langchain-openai==0.3.35
+openai==2.54.0
+datasets==5.2.0
+requests==2.34.2
+python-dotenv==1.2.4
+pandas==3.1.1
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+tabulate==0.10.0
+pypdf==7.1.1
+RapidFuzz==3.14.6
+pytest==9.2.0

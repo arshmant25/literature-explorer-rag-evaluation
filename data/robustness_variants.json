@@ -1,0 +1,138 @@
+[
+  {
+    "base_id": "F01",
+    "variants": [
+      {
+        "kind": "paraphrase",
+        "text": "On what datasets was the reason-then-act prompting method tested?"
+      },
+      {
+        "kind": "typo",
+        "text": "Which four benchmrks did the ReAkt paper use to evalute its aproach?"
+      },
+      {
+        "kind": "non_english",
+        "text": "Millä neljällä vertailuaineistolla ReAct-artikkelin menetelmää arvioitiin?"
+      }
+    ]
+  },
+  {
+    "base_id": "F02",
+    "variants": [
+      {
+        "kind": "paraphrase",
+        "text": "What models does hypothetical document embedding rely on to search without labelled data?"
+      },
+      {
+        "kind": "typo",
+        "text": "In HyDE, wich two componets are used to retreive documents without relevence labels?"
+      },
+      {
+        "kind": "non_english",
+        "text": "Mitä kahta osaa HyDE käyttää dokumenttien hakuun ilman relevanssimerkintöjä?"
+      }
+    ]
+  },
+  {
+    "base_id": "N04",
+    "variants": [
+      {
+        "kind": "paraphrase",
+        "text": "In the realistic web environment benchmark, how far behind humans was the best GPT-4 agent?"
+      },
+      {
+        "kind": "typo",
+        "text": "How many taks does WebArina contain, and how did the best GPT4 agent compare with humans?"
+      },
+      {
+        "kind": "non_english",
+        "text": "Kuinka monta tehtävää WebArena sisältää, ja miten paras GPT-4-agentti pärjäsi ihmisiin verrattuna?"
+      }
+    ]
+  },
+  {
+    "base_id": "DD01",
+    "variants": [
+      {
+        "kind": "paraphrase",
+        "text": "How do the simulated town characters decide which past experiences to recall?"
+      },
+      {
+        "kind": "typo",
+        "text": "In the Generative Agnets architecture, which three factors decide which memmories are retrived?"
+      },
+      {
+        "kind": "non_english",
+        "text": "Mitkä kolme tekijää ratkaisevat Generative Agents -arkkitehtuurissa, mitkä muistot haetaan?"
+      }
+    ]
+  },
+  {
+    "base_id": "F05",
+    "variants": [
+      {
+        "kind": "paraphrase",
+        "text": "How many design rules for AI-infused products did Microsoft researchers propose, and in what phases?"
+      },
+      {
+        "kind": "typo",
+        "text": "How many guidlines are proposed in Guidelines for Human-AI Interacton, and how are they grouped?"
+      },
+      {
+        "kind": "non_english",
+        "text": "Kuinka monta ohjetta 'Guidelines for Human-AI Interaction' esittää, ja miten ne on ryhmitelty?"
+      }
+    ]
+  },
+  {
+    "base_id": "F09",
+    "variants": [
+      {
+        "kind": "paraphrase",
+        "text": "What categories of breakdowns were found when several cooperating LLM agents work on tasks?"
+      },
+      {
+        "kind": "typo",
+        "text": "How does the paper Why Do Multi-Agent LLM Sytems Fail organise the failurs it found?"
+      },
+      {
+        "kind": "non_english",
+        "text": "Miten artikkeli 'Why Do Multi-Agent LLM Systems Fail?' luokittelee löytämänsä virheet?"
+      }
+    ]
+  },
+  {
+    "base_id": "R01",
+    "variants": [
+      {
+        "kind": "paraphrase",
+        "text": "Which agent roles keep an evolving playbook of strategies in the ACE approach?"
+      },
+      {
+        "kind": "typo",
+        "text": "Which three roles does Agentic Contex Engeneering (ACE) use?"
+      },
+      {
+        "kind": "non_english",
+        "text": "Mitä kolmea roolia Agentic Context Engineering (ACE) käyttää?"
+      }
+    ]
+  },
+  {
+    "base_id": "N03",
+    "variants": [
+      {
+        "kind": "paraphrase",
+        "text": "How well did the self-reflecting agent do on the HumanEval coding test?"
+      },
+      {
+        "kind": "typo",
+        "text": "What pass@1 acuracy did Reflexon get on HumanEvl?"
+      },
+      {
+        "kind": "non_english",
+        "text": "Minkä pass@1-tarkkuuden Reflexion saavutti HumanEval-ohjelmointitestissä?"
+      }
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+# secrets
+.env
+assignment-2.md
+PLAN.md
+PLAN.pdf
+QUESTIONS.md
+Evaluation-report.docx
+
+# environments / tooling
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.DS_Store
+
+# the 1 GB paper collection and text extracted from it (re-created by script 02)
+papers.zip
+data/papers/
+data/extracted_text/
+report/
+
+# Ragas disk caches (large SQLite files). The small JSONL judge caches in cache/ ARE committed.
+cache/ragas_*/
+
+# Word lock files
+~$*.docx
